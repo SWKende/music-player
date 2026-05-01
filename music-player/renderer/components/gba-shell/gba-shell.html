@@ -1,0 +1,151 @@
+<div class="gba-shell">
+    <div class="shoulder-buttons">
+        <span class="shoulder L" id="btn-prev-view">L</span>
+        <span class="shoulder R" id="btn-next-view">R</span>
+    </div>
+    <div class="gba-top">
+        <div class="power-light"></div>
+        <span class="brand-text">NINTENDO</span>
+        <span class="model-text">GAME BOY AUDIO</span>
+        <button class="power-btn" id="power-btn" title="关机">⏻</button>
+    </div>
+    <div class="screen-bezel">
+        <div class="screen-inner">
+            <div class="scanlines"></div>
+            <div class="status-bar">
+                <span class="battery">100%</span>
+                <span class="now-playing-mini" id="status-title"></span>
+            </div>
+            <div class="screen-content" id="screen-content">
+                <div class="view" id="view-songs">
+                    <div class="view-header">
+                        <span class="view-title" id="songs-title">全部歌曲</span>
+                        <input type="text" class="pixel-search" id="search-input" placeholder="搜索...">
+                    </div>
+                    <div class="song-list" id="song-list"></div>
+                </div>
+                <div class="view hidden" id="view-artists">
+                    <div class="view-header">
+                        <span class="view-title">歌手</span>
+                    </div>
+                    <div class="card-grid" id="artist-list"></div>
+                    <div class="hidden" id="artist-songs-view">
+                        <button class="pixel-btn back" id="back-artists">返回</button>
+                        <div class="song-list" id="artist-songs-list"></div>
+                    </div>
+                </div>
+                <div class="view hidden" id="view-albums">
+                    <div class="view-header">
+                        <span class="view-title">专辑</span>
+                    </div>
+                    <div class="card-grid" id="album-list"></div>
+                    <div class="hidden" id="album-songs-view">
+                        <button class="pixel-btn back" id="back-albums">返回</button>
+                        <div class="song-list" id="album-songs-list"></div>
+                    </div>
+                </div>
+                <div class="view hidden" id="view-playlists">
+                    <div class="view-header">
+                        <span class="view-title">我的歌单</span>
+                    </div>
+                    <div class="fav-entry" id="fav-entry">
+                        <span class="fav-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </span>
+                        <span>我喜欢</span>
+                        <span class="fav-count" id="fav-count">0</span>
+                    </div>
+                    <div class="playlist-list" id="playlist-list"></div>
+                    <button class="pixel-btn confirm" id="create-playlist-btn" style="width:100%;margin-top:8px">+ 新建歌单</button>
+                </div>
+                <div class="view hidden" id="view-playlist-detail">
+                    <div class="view-header">
+                        <button class="pixel-btn back" id="back-playlists" style="padding:2px 8px;font-size:12px">返回</button>
+                        <span class="view-title" id="playlist-detail-title">歌单</span>
+                    </div>
+                    <div class="playlist-actions" id="playlist-actions">
+                        <button class="pixel-btn confirm" id="play-all-btn" style="padding:2px 8px;font-size:11px">播放全部</button>
+                        <button class="pixel-btn" id="add-song-to-pl-btn" style="padding:2px 8px;font-size:11px">添加歌曲</button>
+                        <button class="pixel-btn" id="rename-pl-btn" style="padding:2px 8px;font-size:11px">重命名</button>
+                        <button class="pixel-btn back" id="delete-pl-btn" style="padding:2px 8px;font-size:11px;background:linear-gradient(180deg,#ef4444,#dc2626)">删除</button>
+                    </div>
+                    <div class="song-list" id="playlist-detail-songs"></div>
+                </div>
+                <div class="view hidden" id="view-history">
+                    <div class="view-header">
+                        <span class="view-title">播放历史</span>
+                        <button class="pixel-btn back" id="clear-history-btn" style="padding:2px 8px;font-size:11px">清空</button>
+                    </div>
+                    <div class="song-list" id="history-list"></div>
+                </div>
+                <div class="view hidden" id="view-folders">
+                    <div class="view-header">
+                        <span class="view-title">文件夹管理</span>
+                    </div>
+                    <div class="folder-list" id="folder-list"></div>
+                    <div style="display:flex;gap:6px;margin-top:8px">
+                        <button class="pixel-btn confirm" id="add-folder-btn" style="flex:1">添加文件夹</button>
+                        <button class="pixel-btn" id="scan-btn" style="flex:1">扫描全部</button>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-panel" id="detail-panel">
+                <div class="detail-cover">
+                    <img id="detail-cover-img" src="/api/default-cover" alt="">
+                </div>
+                <div class="detail-info">
+                    <div class="detail-title" id="detail-title">歌曲标题</div>
+                    <div class="detail-artist" id="detail-artist">艺术家</div>
+                </div>
+                <div class="detail-lyrics" id="detail-lyrics">
+                    <div class="lyrics-content" id="lyrics-content">暂无歌词</div>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <div class="now-playing-bar" id="now-playing-bar">
+                    <div class="np-cover" id="np-cover"><img id="np-cover-img" src="/api/default-cover" alt=""></div>
+                    <div class="np-info">
+                        <div class="np-title" id="np-title">未在播放</div>
+                        <div class="np-artist" id="np-artist"></div>
+                    </div>
+                    <div class="np-progress">
+                        <span id="np-time">0:00</span>
+                        <div class="np-progress-bar">
+                            <div class="np-progress-fill" id="np-progress-fill"></div>
+                        </div>
+                        <span id="np-duration">0:00</span>
+                    </div>
+                </div>
+                <div class="screen-brand">
+                    <span class="screen-label">PIXEL LED</span>
+                    <span class="screen-model">AUDIO-2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="controls-area">
+        <div class="dpad">
+            <div class="dpad-up" id="dpad-up">▲</div>
+            <div class="dpad-left" id="dpad-left">◀</div>
+            <div class="dpad-center"></div>
+            <div class="dpad-right" id="dpad-right">▶</div>
+            <div class="dpad-down" id="dpad-down">▼</div>
+        </div>
+        <div class="action-buttons-gba">
+            <button class="gba-btn b-btn" id="btn-b" title="收藏">B</button>
+            <button class="gba-btn a-btn" id="btn-a" title="播放/暂停">A</button>
+        </div>
+        <div class="menu-buttons">
+            <button class="menu-btn select" id="btn-select">SELECT</button>
+            <button class="menu-btn start" id="btn-start">START</button>
+        </div>
+    </div>
+    <div class="speaker-grille">
+        <span class="speaker-line"></span>
+        <span class="speaker-line"></span>
+        <span class="speaker-line"></span>
+        <span class="speaker-line"></span>
+        <span class="speaker-line"></span>
+        <span class="speaker-line"></span>
+    </div>
+</div>

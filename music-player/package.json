@@ -1,0 +1,60 @@
+{
+  "name": "gba-music-player",
+  "version": "1.0.0",
+  "description": "GBA 音乐播放器 - Electron 桌面应用",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.gba.musicplayer",
+    "productName": "GBA 音乐播放器",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "renderer/**/*",
+      "static/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "renderer/**/*",
+      "static/**/*",
+      "server/**/*"
+    ],
+    "icon": "electron/icon.png",
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "electron/icon.png"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "music-metadata": "^7.14.0",
+    "sharp": "^0.33.0",
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.0.0"
+  }
+}

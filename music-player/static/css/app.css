@@ -1,0 +1,225 @@
+/* ==================== GLOBAL HELPERS ==================== */
+.hidden { display: none !important; }
+
+/* ==================== RESET ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ==================== GBA CONTAINER ==================== */
+.gba-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* ==================== MODAL ==================== */
+/* ==================== MODAL (GBA LCD Style) ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+.modal {
+    /* GBA LCD dark green palette */
+    background: #0f380f;
+    border: 3px solid #4ade80;
+    /* Inset shadow to look like recessed LCD panel */
+    box-shadow:
+        inset 0 0 0 1px #0a250a,
+        inset 0 0 20px rgba(0,0,0,0.5),
+        0 0 0 2px #0a250a,
+        4px 4px 0 rgba(0,0,0,0.4);
+    min-width: 280px;
+    max-width: 340px;
+    width: 90vw;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px 8px;
+    border-bottom: 2px solid #4ade80;
+    /* Top highlight line like LCD bezel */
+    background: linear-gradient(180deg, #1a4a1a, #0f380f);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+    color: #4ade80;
+    text-shadow: 0 0 6px rgba(74,222,128,0.5);
+}
+.modal-close-btn {
+    background: #0a250a;
+    border: 2px solid #4ade80;
+    color: #4ade80;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    /* Square shape with true center */
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Retro bevel effect */
+    box-shadow: inset -1px -1px 0 #0a250a, inset 1px 1px 0 rgba(74,222,128,0.3);
+    transition: all 0.1s;
+}
+.modal-close-btn:hover {
+    border-color: #86efac;
+    box-shadow: inset -1px -1px 0 #0a250a, inset 1px 1px 0 rgba(74,222,128,0.3), 0 0 4px rgba(74,222,128,0.4);
+}
+.modal-close-btn:active {
+    box-shadow: inset 1px 1px 0 #0a250a, inset -1px -1px 0 rgba(74,222,128,0.3);
+}
+.modal-body {
+    padding: 14px 12px 12px;
+    color: #4ade80;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    line-height: 1.5;
+    /* Subtle scanlines overlay */
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+    );
+}
+.modal-body input[type="text"] {
+    width: 100%;
+    padding: 6px 8px;
+    background: #0a250a;
+    border: 2px solid #4ade80;
+    color: #4ade80;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 8px;
+    /* Inset look for input fields */
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.5);
+    caret-color: #4ade80;
+}
+.modal-body input[type="text"]::placeholder {
+    color: rgba(74,222,128,0.45);
+}
+.modal-body input[type="text"]:focus {
+    border-color: #86efac;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.5), 0 0 6px rgba(74,222,128,0.3);
+}
+.modal-body .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(74,222,128,0.25);
+}
+
+/* Pixel-style buttons matching GBA shell */
+.modal-body .pixel-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    padding: 5px 12px;
+    border: none;
+    cursor: pointer;
+    color: #0f380f;
+    background: linear-gradient(180deg, #4ade80, #22c55e);
+    /* Pixel-perfect box-shadow (2px down = 8bit button depth) */
+    box-shadow: 0 3px 0 #0a250a, inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: all 0.1s;
+    letter-spacing: 0.5px;
+}
+.modal-body .pixel-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0a250a, inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.modal-body .pixel-btn.back {
+    background: linear-gradient(180deg, #6b7280, #4b5563);
+    color: #e5e7eb;
+    box-shadow: 0 3px 0 #1f2937, inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.modal-body .pixel-btn.back:active {
+    box-shadow: 0 1px 0 #1f2937, inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.modal-body .pixel-btn.confirm {
+    background: linear-gradient(180deg, #4ade80, #22c55e);
+    color: #0f380f;
+}
+
+/* Quick path buttons in modal */
+.quick-path-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    background: #0a250a;
+    border: 2px solid #4ade80;
+    color: #4ade80;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+}
+.quick-path-btn:hover {
+    background: #1a4a1a;
+    border-color: #86efac;
+}
+.quick-path-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+}
+
+/* Song picker in modal */
+.song-picker {
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 6px 0;
+    background: #0a250a;
+    border: 1px solid rgba(74,222,128,0.3);
+}
+.song-picker::-webkit-scrollbar { width: 4px; }
+.song-picker::-webkit-scrollbar-track { background: #0a250a; }
+.song-picker::-webkit-scrollbar-thumb { background: #4ade80; }
+.picker-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 13px;
+    color: #4ade80;
+    border-bottom: 1px solid rgba(74,222,128,0.1);
+}
+.picker-item:last-child { border-bottom: none; }
+.picker-item:hover { background: rgba(74,222,128,0.12); color: #86efac; }
+.picker-artist { color: rgba(74,222,128,0.55); font-size: 12px; margin-left: 8px; font-family: 'Press Start 2P', cursive; }
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 20px 10px;
+    color: rgba(74,222,128,0.45);
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+}

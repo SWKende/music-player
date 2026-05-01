@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>GBA Shell Standalone Test</title>
+    <style>
+        body {
+            margin: 0;
+            background: #1a1a1a;
+        }
+        #gba-host {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="gba-host"></div>
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <span id="modal-title">提示</span>
+                <button id="modal-close" class="modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+    <audio id="audio-player" preload="auto"></audio>
+    <script type="module">
+        const host = document.getElementById('gba-host');
+        const { mount } = await import('/components/gba-shell/gba-shell.js');
+        mount(host);
+
+        // App-level modal
+        document.getElementById('modal-close').addEventListener('click', () => {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
